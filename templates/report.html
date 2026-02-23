@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediScan-Analyst Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f6f8;
+        }
+
+        .header {
+            background: #0a3d62;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .image-section {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .image-section img {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #e3eaf0;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #ccc;
+            vertical-align: top;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 70px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .severity-None { background-color: #e8f5e9; }
+        .severity-Mild { background-color: #fff9c4; }
+        .severity-Moderate { background-color: #ffe0b2; }
+        .severity-Severe { background-color: #ffcdd2; }
+
+        .confidence-bar {
+            height: 12px;
+            background: #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: #0a3d62;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: gray;
+        }
+
+        button {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #0a3d62, #1e5f8a);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #07426b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>MediScan-Analyst</h2>
+    <p>AI-Assisted Radiology Screening System</p>
+    {% if moment %}
+        <p>Generated on: {{ moment }}</p>
+    {% endif %}
+</div>
+
+<!-- IMAGE DISPLAY SECTION -->
+<div class="image-section">
+    <div>
+        <h3>Original Scan</h3>
+        <img src="/{{ image }}" width="350">
+    </div>
+
+    <div>
+        <h3>AI Attention Map (Grad-CAM)</h3>
+        <img src="/{{ heatmap }}" width="350">
+    </div>
+</div>
+
+<h3>Clinical Summary (Doctor Editable)</h3>
+
+<form action="/approve" method="post">
+
+<table>
+    <tr>
+        <th>Field</th>
+        <th>AI Draft</th>
+    </tr>
+
+    <tr>
+        <td>Imaging Modality</td>
+        <td><textarea name="modality">{{ report.modality }}</textarea></td>
+    </tr>
+
+    <tr>
+        <td>Region Examined</td>
+        <td><textarea name="region">{{ report.region }}</textarea></td>
+    </tr>
+
+    <tr>
+        <td>Identified Issue</td>
+        <td><textarea name="problem">{{ report.problem }}</textarea></td>
+    </tr>
+
+    <tr>
+        <td>Severity Level</td>
+        <td class="severity-{{ report.severity }}">
+            <textarea name="severity">{{ report.severity }}</textarea>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Confidence</td>
+        <td>
+            <textarea name="confidence">{{ report.confidence }}%</textarea>
+
+            <div class="confidence-bar">
+                <div class="confidence-fill"
+                     style="width: {{ report.confidence }}%;">
+                </div>
+            </div>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Prediction Probabilities</td>
+        <td>
+            <textarea name="probabilities">
+Pneumonia: {{ report.pneumonia_prob }}%
+Normal: {{ report.normal_prob }}%
+            </textarea>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Suggested Next Steps</td>
+        <td><textarea name="next_steps">{{ report.next_steps }}</textarea></td>
+    </tr>
+
+    <tr>
+        <td>Treatment Guidance</td>
+        <td><textarea name="treatment">{{ report.treatment }}</textarea></td>
+    </tr>
+
+    <tr>
+        <td>Doctor Final Notes</td>
+        <td>
+            <textarea name="doctor_notes"
+                placeholder="Doctor can add final remarks here..."></textarea>
+        </td>
+    </tr>
+</table>
+
+<br>
+<button type="submit">Doctor Approve & Finalize</button>
+
+</form>
+
+{% if pdf_path %}
+<br><br>
+<a href="/static/medical_report.pdf" download>
+    <button>
+        Download PDF Report
+    </button>
+</a>
+{% endif %}
+
+<div class="footer">
+    This AI-generated report is intended for clinical decision support only.
+    Final interpretation must be performed by a licensed radiologist.
+</div>
+
+</body>
+</html>
+
+
+
+
+
+

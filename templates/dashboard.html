@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MediScan AI Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2f6;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0a3d62, #1e5f8a);
+    color: white;
+    position: fixed;
+    padding: 40px 25px;
+}
+
+.sidebar h2 {
+    font-size: 26px;
+    margin-bottom: 50px;
+}
+
+.sidebar a {
+    display: block;
+    font-size: 18px;
+    margin: 20px 0;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+
+.sidebar a:hover {
+    opacity: 0.7;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 260px;
+    padding: 50px;
+}
+
+/* HEADER */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.topbar h1 {
+    font-size: 34px;
+    margin: 0;
+}
+
+.user-box {
+    background: white;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+/* STATS */
+.cards {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    font-size: 20px;
+    color: #555;
+}
+
+.card p {
+    font-size: 40px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* UPLOAD */
+.upload-box {
+    background: white;
+    padding: 80px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.upload-box h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.upload-box input {
+    font-size: 16px;
+}
+
+.upload-box button {
+    margin-top: 25px;
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #0a3d62, #1e5f8a);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box button:hover {
+    transform: scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>MediScan AI</h2>
+    <a href="#">Dashboard</a>
+    <a href="/metrics">Model Metrics</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>AI Radiology Screening Panel</h1>
+        <div class="user-box">
+            Logged in as <strong>{{ user }}</strong>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Scans Today</h3>
+            <p>12</p>
+        </div>
+
+        <div class="card">
+            <h3>High Risk Cases</h3>
+            <p>3</p>
+        </div>
+
+        <div class="card">
+            <h3>Model Accuracy</h3>
+            <p>97%</p>
+        </div>
+    </div>
+
+    <div class="upload-box">
+        <h2>Upload Chest X-ray</h2>
+        <p>Select a radiology image for AI-powered clinical analysis</p>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <br>
+            <button type="submit">Run AI Analysis</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
